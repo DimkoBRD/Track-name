@@ -23,6 +23,35 @@
     }
     input, button { width: 100%; margin-top: 5px; padding: 8px; }
   </style>
+const params = new URLSearchParams(window.location.search);
+
+const mode = params.get("mode");
+const sellerId = params.get("id");
+
+// --------------------
+// 👀 CLIENT MODE
+// --------------------
+if (mode === "client" || !mode) {
+  console.log("Client mode: only viewing map");
+}
+
+// --------------------
+// 🚚 SELLER MODE
+// --------------------
+if (mode === "seller") {
+  if (!sellerId) {
+    alert("Нет ID продавца");
+  } else {
+    navigator.geolocation.watchPosition(pos => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+
+      let data = JSON.parse(localStorage.getItem("sellers") || "{}");
+      data[sellerId] = { lat, lng };
+      localStorage.setItem("sellers", JSON.stringify(data));
+    });
+  }
+}
 </head>
 
 <body>
